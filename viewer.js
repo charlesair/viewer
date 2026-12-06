@@ -8,6 +8,8 @@
   const urls = new Map();
   let pages;
   let frame;
+  let pdfBar;
+  let documents;
   let displayed;
   let access;
   let requestVersion = 0;
@@ -23,6 +25,8 @@
   }
   function hideDocument() {
     frame?.remove();
+    pdfBar?.remove();
+    pdfBar = undefined;
     frame = undefined;
     displayed = undefined;
     access = undefined;
@@ -71,6 +75,7 @@
       });
       urls.set(name, URL.createObjectURL(new Blob([css], {type:'text/css'})));
     }
+    documents = [...files.keys()].filter(name => files.get(name).type === 'application/pdf');
     pages = ['index.html', ...[...files.keys()].filter(name => name !== 'index.html' && files.get(name).type === 'text/html')];
   }
   function linkFor(page, section) {
@@ -81,8 +86,39 @@
     if (section) doc.getElementById(section)?.scrollIntoView();
     else frame.contentWindow.scrollTo(0,0);
   }
+  function showPdf(name, page) {
+    const filename = name.split('/').pop();
+    const label = filename.replace(/\.pdf$/i, '').replace(/_/g, ' ');
+    frame?.remove();
+    pdfBar?.remove();
+    pdfBar = document.createElement('nav');
+    pdfBar.className = 'pdf-bar';
+    pdfBar.setAttribute('aria-label','Document controls');
+    const back = document.createElement('a');
+    back.href = linkFor(0,'');
+    back.textContent = 'Back to portfolio';
+    const download = document.createElement('a');
+    download.href = urls.get(name);
+    download.download = filename;
+    download.textContent = 'Download PDF';
+    const title = document.createElement('span');
+    title.textContent = label;
+    pdfBar.append(back,title,download);
+    frame = document.createElement('iframe');
+    frame.title = label;
+    frame.className = 'pdf-page';
+    frame.src = urls.get(name);
+    placeholder.hidden = true;
+    displayed = page;
+    document.title = label;
+    document.body.append(pdfBar,frame);
+  }
   function showPage() {
     const route = readRoute();
+    const pdf = documents[route.page - pages.length];
+    if (pdf) { if (displayed !== route.page) showPdf(pdf, route.page); return; }
+    pdfBar?.remove();
+    pdfBar = undefined;
     const page = pages[route.page] ? route.page : 0;
     if (displayed === page && frame?.contentDocument?.readyState === 'complete') {
       showSection(route.section);
@@ -106,7 +142,22 @@
       newFrame.title = doc.title;
       for (const a of doc.querySelectorAll('a[href]')) {
         const href = a.getAttribute('href');
-        if (a.hasAttribute('download') && a.dataset.filename) a.download = a.dataset.filename;
+        if (a.hasAttribute('download') && a.dataset.filename) {
+          const index = documents.findIndex(path => urls.get(path) === href);
+          if (index >= 0) {
+            const target = linkFor(pages.length + index, '');
+            a.removeAttribute('download');
+            a.setAttribute('href',target);
+            a.target = '_top';
+            if (a.textContent.startsWith('Download ')) a.textContent = a.textContent.replace('Download ', 'View ');
+            a.addEventListener('click', e => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+              e.preventDefault();
+              location.hash = target.slice(target.indexOf('#'));
+            });
+            continue;
+          }
+        }
         if (/^https?:/.test(href)) { a.rel = 'noopener noreferrer'; a.target = '_blank'; continue; }
         if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
         const [next, section = ''] = href.split('#');
