@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' blob:; img-src blob: data:; font-src blob:; connect-src https://private-document-delivery-lc.fair-coati-6374.chatgpt.site; frame-src 'self' blob: about:; object-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' blob:; img-src blob: data: https://private-document-delivery-lc.fair-coati-6374.chatgpt.site; font-src blob:; connect-src https://private-document-delivery-lc.fair-coati-6374.chatgpt.site; frame-src 'self' blob: about:; object-src blob:; base-uri 'none'; form-action 'none'">
 <title>Private viewer</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;width:100%;background:#101211;color:#f2f4ef}body{font:16px/1.55 system-ui,sans-serif}main{min-height:100%;display:grid;place-content:center;padding:28px;text-align:center}h1{font-size:clamp(27px,5vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.04em}p{color:#c4c8c3;margin:0;max-width:31em}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#101211}[hidden]{display:none!important}
-.pdf-bar{height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#101211;font-size:14px}.pdf-bar a{color:#eff5ec;text-underline-offset:3px}.pdf-bar span{color:#bec5bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdf-page{top:48px;height:calc(100% - 48px)}@media(max-width:600px){.pdf-bar span{display:none}}
+.pdf-bar{min-height:56px;position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:16px;padding:6px max(12px,env(safe-area-inset-left));background:#101211;color:#eff5ec;font-size:14px}.pdf-bar a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}.pdf-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c3c9c1}.pdf-actions{margin-left:auto;display:flex;align-items:center;gap:18px;white-space:nowrap}.pdf-actions a:last-child{font-weight:650}.pdf-pages{box-sizing:border-box;width:100%;max-width:1480px;margin:0 auto;padding:12px 12px 32px}.pdf-pages figure{position:relative;margin:0 0 14px}.pdf-pages img{display:block;width:100%;height:auto;background:#252927}.pdf-pages figcaption{color:#c3c9c1;font-size:12px;line-height:1.5;text-align:center;margin-top:4px}.pdf-alert{margin:0 auto 12px;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap}@media(max-width:700px){.pdf-bar{gap:8px;font-size:13px}.pdf-bar span{display:none}.pdf-actions{gap:12px}.pdf-pages{padding:6px 0 24px}}
 </style>
-<script src="reader.v2.js" defer></script>
+<script src="reader.v3.js" defer></script>
 </head>
 <body>
 <main aria-live="polite"><div><h1 id="status">Private viewer</h1><p id="detail">Open the full link provided by the sender to view this document.</p></div></main>
