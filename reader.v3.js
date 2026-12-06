@@ -41,7 +41,7 @@
     files.clear();
     for (const url of urls.values()) URL.revokeObjectURL(url);
     urls.clear();
-    document.title = 'Private viewer';
+    document.title = document.querySelector('meta[property="og:title"]')?.content || 'Private viewer';
   }
   async function unlock(token) {
     const raw = Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='), c => c.charCodeAt(0));
